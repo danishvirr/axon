@@ -111,9 +111,9 @@ class ready(commands.Cog):
             shards_log_webhook = self.bot.channels.shards_log_webhook
             if shards_log_webhook:
                 embed = discord.Embed(description=f"{msg}", color=embed_color)
-                requests.post(shards_log_webhook, json={"embeds": [embed.to_dict()]},timeout=5)
+                await asyncio.to_thread(requests.post, shards_log_webhook, json={"embeds": [embed.to_dict()]}, timeout=5)
             else:
-                logger.warning(f"Could not send shard log: {msg}")
+                logger.info(f"(no SHARDS_LOG_WEBHOOK set) {msg}")
         except Exception as e:
             logger.error(f"Error in file {__file__}: {traceback.format_exc()}")
 

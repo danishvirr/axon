@@ -29,7 +29,7 @@ class urls:
 
 
 class channels:
-    report_channel = int(os.getenv("REPORT_CHANNEL"))
+    report_channel = int(os.getenv("REPORT_CHANNEL") or 0)
     guild_join_webhook = os.getenv("GUILD_JOIN_WEBHOOK", "")
     guild_leave_webhook = os.getenv("GUILD_LEAVE_WEBHOOK", "")
     shards_log_webhook = os.getenv("SHARDS_LOG_WEBHOOK", "")
